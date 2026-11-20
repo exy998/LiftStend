@@ -3,23 +3,36 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script>
+        (function () {
+            var savedTheme = null
+            try {
+                savedTheme = localStorage.getItem("theme")
+            } catch (error) {
+                savedTheme = null
+            }
+            var isDark = savedTheme === "dark" ||
+                (savedTheme === null && window.matchMedia("(prefers-color-scheme: dark)").matches)
+            document.documentElement.setAttribute("data-theme", isDark ? "dark" : "light")
+        })()
+    </script>
     <link rel="stylesheet" href="style.css">
     <title>LiftStend</title>
     <link rel="icon" type="image/png" href="new_logo.png">
+    <script defer type="text/javascript" src="equipment.js"></script>
     <script defer type="text/javascript" src="script.js"></script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 </head>
 <body>
-    <!-- Шапка -->
     <header id="header">
         <div class="header_box">
             <a class="logo" href="#home">
                 <span class="logo_mark">LS</span>
                 <span class="logo_text">
                     <span class="logo_name">LiftStend</span>
-                    <span class="logo_sub">Стенды · ремонт плат</span>
+                    <span class="logo_sub">Ремонт лифтовой электроники</span>
                 </span>
             </a>
             <div class="nav" id="nav">
@@ -27,29 +40,46 @@
                 <a class="nav_link" href="#stands">Стенды</a>
                 <a class="nav_link" href="#services">Услуги</a>
                 <a class="nav_link" href="#video">Видео обзоры</a>
-                <a class="nav_link" href="#order">Контакты</a>
+                <a class="nav_link" href="#contacts">Контакты</a>
             </div>
-            <a class="header_button" href="#order">Заказать стенд</a>
+            <button class="theme_toggle" id="theme_toggle" type="button" aria-label="Переключить тёмную тему">
+                <svg class="theme_toggle_icon theme_toggle_icon_sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+                    <circle cx="12" cy="12" r="4.5"></circle>
+                    <path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M19.1 4.9l-1.8 1.8M6.7 17.3l-1.8 1.8"></path>
+                </svg>
+                <svg class="theme_toggle_icon theme_toggle_icon_moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a8.5 8.5 0 1 0 11 11z"></path>
+                </svg>
+            </button>
             <button class="burger" id="burger">☰</button>
         </div>
     </header>
 
+    <button class="theme_toggle theme_toggle_fixed" id="theme_toggle_fixed" type="button" aria-label="Переключить тёмную тему">
+        <svg class="theme_toggle_icon theme_toggle_icon_sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4.5"></circle>
+            <path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M19.1 4.9l-1.8 1.8M6.7 17.3l-1.8 1.8"></path>
+        </svg>
+        <svg class="theme_toggle_icon theme_toggle_icon_moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a8.5 8.5 0 1 0 11 11z"></path>
+        </svg>
+    </button>
+
     <main>
-        <!-- Главная -->
         <section class="hero_block" id="home">
             <div class="container hero_box">
                 <div class="hero_left">
-                    <span class="hero_badge"><span class="green_dot"></span>Диагностическое оборудование для лифтов</span>
-                    <h1>Стенды для ремонта и диагностики лифтовых плат</h1>
-                    <p class="hero_text">Имитируют работу плат управления в одиночном режиме. Режимы работы стендов соответствуют алгоритму работы платы управления на лифте.</p>
+                    <span class="hero_badge"><span class="green_dot"></span>С 2009 года — производство стендов для ремонта лифтовых плат</span>
+                    <h1>Ремонт лифтовой электроники <span class="hero_h1_accent">и стенды для её диагностики</span></h1>
+                    <p class="hero_text">Диагностируем и восстанавливаем платы управления, частотные преобразователи и блоки питания. Собственные стенды имитируют работу платы на лифте, поэтому неисправность находится и устраняется на рабочем столе.</p>
                     <div class="hero_buttons">
-                        <a class="hero_button_dark" href="#order">Заказать стенд →</a>
-                        <a class="hero_button_light" href="#stands">Смотреть модели</a>
+                        <a class="hero_button_dark" href="#services">Оборудование в ремонт →</a>
+                        <a class="hero_button_light" href="#stands">Смотреть модели стендов</a>
                     </div>
                     <div class="hero_stats">
                         <div class="hero_stat">
                             <span class="hero_stat_number">3</span>
-                            <span class="hero_stat_text">модели стендов</span>
+                            <span class="hero_stat_text">модели стендов в производстве</span>
                         </div>
                         <div class="hero_stat">
                             <span class="hero_stat_number">до 30</span>
@@ -57,24 +87,13 @@
                         </div>
                         <div class="hero_stat">
                             <span class="hero_stat_number">с 2009</span>
-                            <span class="hero_stat_text">года производства стендов</span>
+                            <span class="hero_stat_text">года производство стендов</span>
                         </div>
                     </div>
-                </div>
-                <div class="hero_card">
-                    <div class="hero_card_top">
-                        <span>Модель · ПУ / МПУ / ЦПУ</span>
-                        <span class="hero_card_status"><span class="green_dot"></span>В производстве</span>
-                    </div>
-                    <div class="hero_card_photo">
-                        <img src="main_img/accordion_first_photo_no_bg.png" alt="Стенд ПУ, МПУ, ЦПУ">
-                    </div>
-                    <p class="hero_card_caption">Лифты типа УЛ, УКЛ, УЭЛ · до 16 / 30 этажей</p>
                 </div>
             </div>
         </section>
 
-        <!-- Каталог стендов -->
         <section class="stands_block" id="stands">
             <div class="container">
                 <div class="section_top">
@@ -86,7 +105,7 @@
                 </div>
 
                 <div class="stands_cards">
-                    <div class="stand_card">
+                    <article class="stand_card">
                         <div class="stand_card_top">
                             <span>01 / ПУ / МПУ / ЦПУ</span>
                             <span>до 16 / 30 этажей</span>
@@ -97,27 +116,12 @@
                         <div class="stand_card_body">
                             <p class="stand_card_for">Лифты типа УЛ, УКЛ, УЭЛ</p>
                             <h3>Стенд для ремонта и диагностики лифтовых плат ПУ-1, ПУ-3, МПУ, ЦПУ</h3>
-                            <p class="stand_card_text">Стенд предназначен для диагностики и ремонта плат управления пассажирскими лифтами типа ПУ-1, ПУ-3, МПУ, ЦПУ. Устройство позволяет имитировать работу плат управления в одиночном режиме до 16 или 30-ти этажей. Режимы работы стенда соответствуют алгоритму работы платы управления на лифте.</p>
-                            <div class="more">
-                                <button class="more_header">
-                                    <span>Доработки в текущей версии</span>
-                                    <span class="more_icon">∨</span>
-                                </button>
-                                <div class="more_body">
-                                    <ul>
-                                        <li>Режим работы в «безшунтовом» варианте (по импульсному датчику), позволяет полноценно калибровать плату по импульсам и тестировать её в данном режиме.</li>
-                                        <li>Поддержка плат с проходной кабиной. Добавляются каналы проверки и имитации датчиков ВКО”, ВКЗ”, ДТО”.</li>
-                                        <li>Поддержка платы типа ЦПУ. Для этого дополнительно изготавливается переходной жгут с встроенным коммутатором управляющих сигналов.</li>
-                                        <li>Поддержка плат для регулируемого привода (не использовалось в 2009–2010 годах).</li>
-                                        <li>Значительно доработано программное обеспечение, изменены некоторые параметры обработки датчиков и сигналов. Изменён алгоритм режима «Цикл».</li>
-                                    </ul>
-                                </div>
-                            </div>
-                            <a class="stand_card_button" href="#order" data-service="Стенд ПУ-1, ПУ-3, МПУ, ЦПУ">Отправить заявку <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M7 17L17 7M17 7H9M17 7V15" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+                            <p class="stand_card_text">Имитирует работу плат управления в одиночном режиме до 16 или 30 этажей. Режимы соответствуют алгоритму работы платы на лифте.</p>
+                            <button class="stand_card_button" type="button" data-stand="stand-pu">Подробнее</button>
                         </div>
-                    </div>
+                    </article>
 
-                    <div class="stand_card">
+                    <article class="stand_card">
                         <div class="stand_card_top">
                             <span>02 / ПКЛ-17 / 32</span>
                             <span>до 17 / 30 этажей</span>
@@ -128,26 +132,12 @@
                         <div class="stand_card_body">
                             <p class="stand_card_for">Станции управления ШУЛК, ШУЛМ</p>
                             <h3>Стенд для ремонта и диагностики лифтовых плат ПКЛ-17, ПКЛ-32</h3>
-                            <p class="stand_card_text">Стенд предназначен для диагностики и ремонта плат управления пассажирскими лифтами типа ПКЛ-17, ПКЛ-32 различных модификаций. Конструкция позволяет имитировать работу плат управления в одиночном режиме до 17 этажей (ПКЛ-17) и до 30 этажей (ПКЛ-32). Все режимы соответствуют алгоритму работы платы управления на лифте.</p>
-                            <div class="more">
-                                <button class="more_header">
-                                    <span>Доработки в текущей версии</span>
-                                    <span class="more_icon">∨</span>
-                                </button>
-                                <div class="more_body">
-                                    <ul>
-                                        <li>Режим работы в «безшунтовом» варианте (по импульсному датчику), позволяет полноценно калибровать плату по импульсам и тестировать её в данном режиме.</li>
-                                        <li>Поддержка плат для регулируемого привода. Для этого дополнительно изготавливается жгут для подачи сигналов рег. привода.</li>
-                                        <li>Значительно доработано программное обеспечение, изменены некоторые параметры обработки датчиков и сигналов. Изменён алгоритм режима «Цикл».</li>
-                                        <li>В матрицу и обработку добавлены некоторые датчики, которые вводились в лифтах ШУЛМ на протяжении последних лет (ПО, фотореверс и др.).</li>
-                                    </ul>
-                                </div>
-                            </div>
-                            <a class="stand_card_button" href="#order" data-service="Стенд ПКЛ-17, ПКЛ-32">Отправить заявку <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M7 17L17 7M17 7H9M17 7V15" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+                            <p class="stand_card_text">Проверка плат различных модификаций в одиночном режиме: до 17 этажей (ПКЛ-17) и до 30 этажей (ПКЛ-32).</p>
+                            <button class="stand_card_button" type="button" data-stand="stand-pkl">Подробнее</button>
                         </div>
-                    </div>
+                    </article>
 
-                    <div class="stand_card">
+                    <article class="stand_card">
                         <div class="stand_card_top">
                             <span>03 / ЯУД / УЛУ / ЯВН</span>
                             <span>до 10 этажей</span>
@@ -158,93 +148,212 @@
                         <div class="stand_card_body">
                             <p class="stand_card_for">Системы УЛЖ-10, УПЛ-10/17</p>
                             <h3>Стенд для ремонта и диагностики лифтовых плат ЯУД, УЛУ, ЯВН (УЛЖ-10), БУП, БУД, БВПВ, Селектор (УПЛ-10/17)</h3>
-                            <p class="stand_card_text">Стенд предназначен для диагностики и ремонта плат управления пассажирскими лифтами типа ЯУД, ЯЛУ, ЯВН (УЛЖ-10) и БВПВ, БУП, БУД, СЦ10/17 (селектор). Устройство позволяет имитировать работу плат управления в одиночном режиме до 10 этажей. Режимы работы стенда соответствуют алгоритму работы плат управления на лифте.</p>
-                            <div class="more">
-                                <button class="more_header">
-                                    <span>Доработки в текущей версии</span>
-                                    <span class="more_icon">∨</span>
-                                </button>
-                                <div class="more_body">
-                                    <ul>
-                                        <li>Доработано программное обеспечение, алгоритм движения и остановок между этажами. Устранены незначительные ошибки раннего ПО.</li>
-                                        <li>Разработан жгут для подключения полного комплекта ячеек УПЛ к стенду, без использования «корзины». По желанию Заказчика данный жгут дополнительно изготавливается.</li>
-                                    </ul>
+                            <p class="stand_card_text">Имитация работы плат управления в одиночном режиме до 10 этажей по алгоритму работы платы на лифте.</p>
+                            <button class="stand_card_button" type="button" data-stand="stand-ulzh">Подробнее</button>
+                        </div>
+                    </article>
+                </div>
+
+                <div class="stands_details">
+                    <div class="stands_details_inner">
+                    <section class="stand_detail" id="stand-pu">
+                        <div class="stand_detail_top">
+                            <p class="stand_detail_eyebrow">01 / ПУ / МПУ / ЦПУ · до 16 / 30 этажей</p>
+                            <button class="stand_detail_close" type="button" aria-label="Вернуться к моделям стендов"><span class="stand_detail_close_icon">&times;</span><span>К моделям стендов</span></button>
+                        </div>
+                        <div class="stand_detail_body">
+                            <div class="stand_detail_main">
+                                <p class="stand_card_for">Лифты типа УЛ, УКЛ, УЭЛ</p>
+                                <h3>Стенд для ремонта и диагностики лифтовых плат ПУ-1, ПУ-3, МПУ, ЦПУ</h3>
+                                <p class="stand_card_text">Стенд предназначен для диагностики и ремонта плат управления пассажирскими лифтами типа ПУ-1, ПУ-3, МПУ, ЦПУ. Устройство позволяет имитировать работу плат управления в одиночном режиме до 16 или 30-ти этажей. Режимы работы стенда соответствуют алгоритму работы платы управления на лифте.</p>
+                                <div class="more open">
+                                    <button class="more_header" type="button">
+                                        <span>Доработки в текущей версии</span>
+                                        <span class="more_icon">∨</span>
+                                    </button>
+                                    <div class="more_body">
+                                        <ul>
+                                            <li>Режим работы в «безшунтовом» варианте (по импульсному датчику), позволяет полноценно калибровать плату по импульсам.</li>
+                                            <li>Поддержка плат с проходной кабиной. Добавляются каналы проверки и имитации датчиков ВКО”, ВКЗ”, ДТО”.</li>
+                                            <li>Поддержка платы типа ЦПУ. Для этого дополнительно изготавливается переходной жгут с встроенным коммутатором управления.</li>
+                                            <li>Поддержка плат для регулируемого привода (не использовалось в 2009–2010 годах).</li>
+                                            <li>Значительно доработано программное обеспечение, изменены некоторые параметры обработки датчиков и сигналов. Изменён алгоритм режима «Цикл».</li>
+                                        </ul>
+                                    </div>
                                 </div>
                             </div>
-                            <a class="stand_card_button" href="#order" data-service="Стенд ЯУД, УЛУ, ЯВН (УЛЖ-10)">Отправить заявку <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M7 17L17 7M17 7H9M17 7V15" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+                            <aside class="stand_detail_side">
+                                <div class="stand_detail_specs">
+                                    <div class="stand_detail_spec"><span>Лифты</span><span>УЛ, УКЛ, УЭЛ</span></div>
+                                    <div class="stand_detail_spec"><span>Платы</span><span>ПУ-1, ПУ-3, МПУ, ЦПУ</span></div>
+                                    <div class="stand_detail_spec"><span>Этажность</span><span>до 16 / 30</span></div>
+                                    <div class="stand_detail_spec"><span>Статус</span><span>В производстве</span></div>
+                                </div>
+                                <a class="stand_card_button" href="#contacts">Заказать стенд</a>
+                            </aside>
                         </div>
+                    </section>
+
+                    <section class="stand_detail" id="stand-pkl">
+                        <div class="stand_detail_top">
+                            <p class="stand_detail_eyebrow">02 / ПКЛ-17 / 32 · до 17 / 30 этажей</p>
+                            <button class="stand_detail_close" type="button" aria-label="Вернуться к моделям стендов"><span class="stand_detail_close_icon">&times;</span><span>К моделям стендов</span></button>
+                        </div>
+                        <div class="stand_detail_body">
+                            <div class="stand_detail_main">
+                                <p class="stand_card_for">Станции управления ШУЛК, ШУЛМ</p>
+                                <h3>Стенд для ремонта и диагностики лифтовых плат ПКЛ-17, ПКЛ-32</h3>
+                                <p class="stand_card_text">Стенд предназначен для диагностики и ремонта плат управления пассажирскими лифтами типа ПКЛ-17, ПКЛ-32 различных модификаций. Конструкция позволяет имитировать работу плат управления в одиночном режиме до 17 этажей (ПКЛ-17) и до 30 этажей (ПКЛ-32). Все режимы соответствуют алгоритму работы платы управления на лифте.</p>
+                                <div class="more open">
+                                    <button class="more_header" type="button">
+                                        <span>Доработки в текущей версии</span>
+                                        <span class="more_icon">∨</span>
+                                    </button>
+                                    <div class="more_body">
+                                        <ul>
+                                            <li>Режим работы в «безшунтовом» варианте (по импульсному датчику), позволяет полноценно калибровать плату по импульсам.</li>
+                                            <li>Поддержка плат для регулируемого привода. Для этого дополнительно изготавливается жгут для подачи сигналов регулируемого привода.</li>
+                                            <li>Значительно доработано программное обеспечение, изменены некоторые параметры обработки датчиков и сигналов. Изменён алгоритм режима «Цикл».</li>
+                                            <li>В матрицу и обработку добавлены некоторые датчики, которые вводились в лифтах ШУЛМ на протяжении последних лет (ПО, фотореверс и др.).</li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                            <aside class="stand_detail_side">
+                                <div class="stand_detail_specs">
+                                    <div class="stand_detail_spec"><span>Станции</span><span>ШУЛК, ШУЛМ</span></div>
+                                    <div class="stand_detail_spec"><span>Платы</span><span>ПКЛ-17, ПКЛ-32</span></div>
+                                    <div class="stand_detail_spec"><span>Этажность</span><span>до 17 / 30</span></div>
+                                    <div class="stand_detail_spec"><span>Статус</span><span>В производстве</span></div>
+                                </div>
+                                <a class="stand_card_button" href="#contacts">Заказать стенд</a>
+                            </aside>
+                        </div>
+                    </section>
+
+                    <section class="stand_detail" id="stand-ulzh">
+                        <div class="stand_detail_top">
+                            <p class="stand_detail_eyebrow">03 / ЯУД / УЛУ / ЯВН · до 10 этажей</p>
+                            <button class="stand_detail_close" type="button" aria-label="Вернуться к моделям стендов"><span class="stand_detail_close_icon">&times;</span><span>К моделям стендов</span></button>
+                        </div>
+                        <div class="stand_detail_body">
+                            <div class="stand_detail_main">
+                                <p class="stand_card_for">Системы УЛЖ-10, УПЛ-10/17</p>
+                                <h3>Стенд для ремонта и диагностики лифтовых плат ЯУД, УЛУ, ЯВН (УЛЖ-10), БУП, БУД, БВПВ, Селектор (УПЛ-10/17)</h3>
+                                <p class="stand_card_text">Стенд предназначен для диагностики и ремонта плат управления пассажирскими лифтами типа ЯУД, ЯЛУ, ЯВН (УЛЖ-10) и БВПВ, БУП, БУД, СЦ10/17 (селектор). Устройство позволяет имитировать работу плат управления в одиночном режиме до 10 этажей. Режимы работы стенда соответствуют алгоритму работы плат управления на лифте.</p>
+                                <div class="more open">
+                                    <button class="more_header" type="button">
+                                        <span>Доработки в текущей версии</span>
+                                        <span class="more_icon">∨</span>
+                                    </button>
+                                    <div class="more_body">
+                                        <ul>
+                                            <li>Доработано программное обеспечение, алгоритм движения и остановок между этажами. Устранены незначительные ошибки раннего ПО.</li>
+                                            <li>Разработан жгут для подключения полного комплекта ячеек УПЛ к стенду, без использования «корзины». По желанию Заказчика данный жгут дополнительно изготавливается.</li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                            <aside class="stand_detail_side">
+                                <div class="stand_detail_specs">
+                                    <div class="stand_detail_spec"><span>Системы</span><span>УЛЖ-10, УПЛ-10/17</span></div>
+                                    <div class="stand_detail_spec"><span>Платы</span><span>ЯУД, УЛУ, ЯВН, БУП, БУД, БВПВ</span></div>
+                                    <div class="stand_detail_spec"><span>Этажность</span><span>до 10</span></div>
+                                    <div class="stand_detail_spec"><span>Статус</span><span>В производстве</span></div>
+                                </div>
+                                <a class="stand_card_button" href="#contacts">Заказать стенд</a>
+                            </aside>
+                        </div>
+                    </section>
                     </div>
                 </div>
             </div>
         </section>
 
-        <!-- Услуги -->
         <section class="services_block" id="services">
             <div class="container">
                 <p class="eyebrow"><span class="eyebrow_orange">02</span> &mdash; Услуги</p>
                 <h2 class="services_title">Ремонт электронных плат и оборудования управления лифтами</h2>
 
-                <div class="warning">
-                    <span class="warning_icon">⚠</span>
-                    <p><strong>В связи с высокой загруженностью ремонт плат УЛЖ и УПЛ временно приостановлен.</strong> Исключения возможны только по предварительной договорённости и при точно указанной неисправности.</p>
+                <div class="services_box">
+                    <div class="services_right">
+                        <p class="services_label">Оборудование, принимаемое в ремонт (услуги)</p>
+                        <div class="equipment_grid">
+                            <button class="equipment_card" type="button" data-equipment="buad">
+                                <span class="equipment_photo"><img src="main_img/plata.png" alt="Плата БУАД" loading="lazy"></span>
+                                <span class="equipment_kind">Плата управления</span>
+                                <span class="equipment_name">БУАД</span>
+                            </button>
+                            <button class="equipment_card" type="button" data-equipment="magnus">
+                                <span class="equipment_photo"><img src="main_img/plata.png" alt="Частотный преобразователь Магнус" loading="lazy"></span>
+                                <span class="equipment_kind">Частотный преобразователь</span>
+                                <span class="equipment_name">Магнус</span>
+                            </button>
+                            <button class="equipment_card" type="button" data-equipment="updkl">
+                                <span class="equipment_photo"><img src="main_img/plata.png" alt="Оборудование УПДКЛ" loading="lazy"></span>
+                                <span class="equipment_kind">Оборудование</span>
+                                <span class="equipment_name">УПДКЛ</span>
+                            </button>
+                            <button class="equipment_card" type="button" data-equipment="kleemann">
+                                <span class="equipment_photo"><img src="main_img/plata.png" alt="Преобразователь Kleemann VVVF4(5)" loading="lazy"></span>
+                                <span class="equipment_kind">Частотный преобразователь</span>
+                                <span class="equipment_name">Kleemann VVVF4(5)</span>
+                            </button>
+                            <button class="equipment_card" type="button" data-equipment="emotron">
+                                <span class="equipment_photo"><img src="main_img/plata.png" alt="Преобразователь частоты Emotron" loading="lazy"></span>
+                                <span class="equipment_kind">Частотный преобразователь</span>
+                                <span class="equipment_name">Emotron</span>
+                            </button>
+                            <button class="equipment_card" type="button" data-equipment="yaskawa">
+                                <span class="equipment_photo"><img src="main_img/plata.png" alt="Преобразователь частоты Yaskawa" loading="lazy"></span>
+                                <span class="equipment_kind">Частотный преобразователь</span>
+                                <span class="equipment_name">Yaskawa</span>
+                            </button>
+                            <button class="equipment_card" type="button" data-equipment="abb">
+                                <span class="equipment_photo"><img src="main_img/plata.png" alt="Оборудование ABB" loading="lazy"></span>
+                                <span class="equipment_kind">Частотный преобразователь</span>
+                                <span class="equipment_name">ABB</span>
+                            </button>
+                            <button class="equipment_card" type="button" data-equipment="keb">
+                                <span class="equipment_photo"><img src="main_img/plata.png" alt="Преобразователь частоты KEB" loading="lazy"></span>
+                                <span class="equipment_kind">Частотный преобразователь</span>
+                                <span class="equipment_name">KEB</span>
+                            </button>
+                            <button class="equipment_card" type="button" data-equipment="iv5l">
+                                <span class="equipment_photo"><img src="main_img/plata.png" alt="Преобразователь iV5L" loading="lazy"></span>
+                                <span class="equipment_kind">Частотный преобразователь</span>
+                                <span class="equipment_name">iV5L</span>
+                            </button>
+                            <button class="equipment_card" type="button" data-equipment="astar">
+                                <span class="equipment_photo"><img src="main_img/plata.png" alt="Оборудование Astar" loading="lazy"></span>
+                                <span class="equipment_kind">Частотный преобразователь</span>
+                                <span class="equipment_name">Astar</span>
+                            </button>
+                        </div>
+                        <p class="services_text">Включая преобразователи частоты, а также модернизацию стендов, приобретённых ранее (в 2009–2017 годах). Если вашего оборудования нет в списке — напишите нам. Нажмите на оборудование, чтобы узнать подробности и написать на почту.</p>
+                    </div>
                 </div>
 
-                <div class="services_box">
-                    <div class="services_photos">
-                        <div class="services_photo"><img src="main_img/plata.png" alt="Плата лифта"></div>
-                    </div>
-
-                    <div class="services_right">
-                        <p class="services_label">Оборудование в работе</p>
-                        <div class="service_tags">
-                            <span class="service_tag">БУАД</span>
-                            <span class="service_tag">Магнус</span>
-                            <span class="service_tag">УПДКЛ</span>
-                            <span class="service_tag">Kleemann VVVF4(5)</span>
-                            <span class="service_tag">Emotron</span>
-                            <span class="service_tag">Yaskawa</span>
-                            <span class="service_tag">ABB</span>
-                            <span class="service_tag">KEB</span>
-                            <span class="service_tag">iV5L</span>
-                            <span class="service_tag">Astar</span>
-                            <span class="service_tag_more">и др.</span>
+                <div class="equipment_modal" id="equipment_modal">
+                    <div class="equipment_modal_box">
+                        <div class="equipment_modal_top">
+                            <p class="equipment_modal_kind" id="equipment_modal_kind">Оборудование</p>
+                            <button class="equipment_modal_close" type="button" aria-label="Закрыть">&times;</button>
                         </div>
-                        <p class="services_text">Включая преобразователи частоты, а также модернизацию стендов, приобретённых ранее (в 2009–2017 годах).</p>
-
-                        <p class="services_label">Порядок заключения договора</p>
-                        <div class="steps">
-                            <div class="step">
-                                <span class="step_number">1</span>
-                                <div>
-                                    <h4>Направьте заявку</h4>
-                                    <p>В произвольной форме, с обязательным указанием характера неисправности и типа электронного оборудования.</p>
-                                </div>
+                        <div class="equipment_modal_body">
+                            <div class="equipment_modal_photo" id="equipment_modal_photo"></div>
+                            <div class="equipment_modal_info">
+                                <h3 id="equipment_modal_name">Название</h3>
+                                <p id="equipment_modal_text">Описание</p>
+                                <ul class="equipment_modal_bullets" id="equipment_modal_bullets"></ul>
+                                <a class="equipment_modal_button" id="equipment_modal_mail" href="mailto:rz3gt@mail.ru">Написать на почту</a>
                             </div>
-                            <div class="step">
-                                <span class="step_number">2</span>
-                                <div>
-                                    <h4>Приложите реквизиты</h4>
-                                    <p>Карточку предприятия — для выставления счёта и выписки итоговых документов.</p>
-                                </div>
-                            </div>
-                            <div class="step">
-                                <span class="step_number">3</span>
-                                <div>
-                                    <h4>Отправка и получение</h4>
-                                    <p>ТК «Деловые линии», СДЭК, либо иным способом по согласованию с Заказчиком.</p>
-                                </div>
-                            </div>
-                        </div>
-
-                        <div class="mail_links">
-                            <a class="mail_link" href="mailto:rz3gt@mail.ru">rz3gt@mail.ru</a>
                         </div>
                     </div>
                 </div>
             </div>
         </section>
 
-        <!-- Жгут -->
         <section class="harness_block">
             <div class="container">
                 <div class="harness_card">
@@ -260,13 +369,12 @@
                             <li>Все платы в открытом виде на столе перед ремонтником</li>
                             <li>Блок питания и управления смонтирован прямо на жгуте</li>
                         </ul>
-                        <a class="harness_button" href="#order" data-service="Жгут для подключения ячеек УПЛ">Отправить заявку</a>
+                        <a class="harness_button" href="#contacts">Связаться с нами</a>
                     </div>
                 </div>
             </div>
         </section>
 
-        <!-- Видео -->
         <section class="video_block" id="video">
             <div class="container">
                 <div class="section_top">
@@ -401,7 +509,6 @@
                 </div>
             </div>
 
-            <!-- Окно с видео (скрыто, пока не нажали на карточку) -->
             <div class="modal">
                 <div class="modal_box">
                     <div class="modal_top">
@@ -415,52 +522,50 @@
                 </div>
             </div>
         </section>
-
-        <!-- Заявка -->
-        <section class="order_block" id="order">
-            <div class="container order_box">
-                <div class="order_left">
-                    <p class="eyebrow"><span class="eyebrow_orange">04</span> &mdash; Заявка</p>
-                    <h2>Заказать стенд</h2>
-                    <p class="order_text">Опишите, что нужно сделать: модель стенда, тип платы или характер неисправности. Мы свяжемся с вами для уточнения деталей.</p>
-                    <p class="order_label">Контакты</p>
-                    <a class="order_link" href="mailto:rz3gt@mail.ru">rz3gt@mail.ru</a>
-                    <p class="order_delivery">Доставка: ТК «Деловые линии», СДЭК или по согласованию.</p>
-                </div>
-
-                <div class="order_area">
-                    <div class="order_area_1">
-                        <h4 class="order_area_text">Услуга, которая вас интересует</h4>
-                        <select class="input_area" id="input_service">
-                            <option value="">Выберите услугу</option>
-                            <option value="Стенд ПУ-1, ПУ-3, МПУ, ЦПУ">Стенд ПУ-1, ПУ-3, МПУ, ЦПУ</option>
-                            <option value="Стенд ПКЛ-17, ПКЛ-32">Стенд ПКЛ-17, ПКЛ-32</option>
-                            <option value="Стенд ЯУД, УЛУ, ЯВН (УЛЖ-10)">Стенд ЯУД, УЛУ, ЯВН (УЛЖ-10)</option>
-                            <option value="Жгут для подключения ячеек УПЛ">Жгут для подключения ячеек УПЛ</option>
-                            <option value="Ремонт электронной платы">Ремонт электронной платы</option>
-                            <option value="Ремонт преобразователя частоты">Ремонт преобразователя частоты</option>
-                            <option value="Модернизация ранее приобретённого стенда">Модернизация ранее приобретённого стенда</option>
-                        </select>
-                    </div>
-                    <div class="order_area_2">
-                        <h4 class="order_area_text">Расскажите конкретно, что нужно сделать</h4>
-                        <textarea class="textarea" id="input_text" placeholder="Например: плата ПКЛ-32, не отрабатывает вызов с 5 этажа..."></textarea>
-                    </div>
-                    <p class="order_error" id="order_error"></p>
-                    <button class="order_button" id="order_button">Отправить заявку</button>
-                </div>
-            </div>
-        </section>
     </main>
 
-    <!-- Подвал -->
     <footer id="contacts">
         <div class="container contacts_block">
-            <div class="contacts_left_right">
+            <div class="contacts_top">
                 <div class="contacts_left">
+                    <span class="company_mark"><span class="logo_mark">LS</span></span>
                     <span class="contacts_company_name">LiftStend</span>
                     <span class="contacts_company_text">Индивидуальный предприниматель Глазунов Сергей Алексеевич</span>
                 </div>
+                <div class="social_links">
+                    <a class="social_link" href="https://www.youtube.com/channel/" target="_blank" rel="noopener">
+                        <svg class="social_icon" viewBox="0 0 24 24" fill="currentColor"><path d="M23 12s0-3.9-.5-5.8a3 3 0 0 0-2.1-2.1C18.5 3.5 12 3.5 12 3.5s-6.5 0-8.4.6a3 3 0 0 0-2.1 2.1C1 8.1 1 12 1 12s0 3.9.5 5.8a3 3 0 0 0 2.1 2.1c1.9.6 8.4.6 8.4.6s6.5 0 8.4-.6a3 3 0 0 0 2.1-2.1C23 15.9 23 12 23 12zM10 15.5v-7l6 3.5z"/></svg>
+                        <span>YouTube канал</span>
+                    </a>
+                    <a class="social_link" href="https://rutube.ru/channel/" target="_blank" rel="noopener">
+                        <svg class="social_icon" viewBox="0 0 24 24" fill="currentColor"><rect x="1" y="3" width="22" height="18" rx="4"/><path fill="#F6F5F2" d="M7 8h5a2 2 0 0 1 2 2v1a2 2 0 0 1-2 2H7z"/><path fill="#F6F5F2" d="M7 13h2.2l2 4H8.6z"/><circle cx="16" cy="16" r="1.6" fill="#F6F5F2"/></svg>
+                        <span>RuTube канал</span>
+                    </a>
+                </div>
+            </div>
+
+            <div class="contacts_bottom">
+                <div class="bank_details">
+                    <div class="bank_details_mini_card copy_inf">
+                        <div class="bank_details_rows">
+                            <div class="bank_details_row">
+                                <span class="bank_details_mini_card_inf">ИНН</span>
+                                <span class="bank_details_mini_card_inf_number">482505605349</span>
+                            </div>
+                            <div class="bank_details_row">
+                                <span class="bank_details_mini_card_inf">ОГРНИП</span>
+                                <span class="bank_details_mini_card_inf_number">315482700023823</span>
+                            </div>
+                            <div class="bank_details_row">
+                                <span class="bank_details_mini_card_inf">Свидетельство</span>
+                                <span class="bank_details_mini_card_inf_number">серии 48 № 001729984 от 17.06.2015г.</span>
+                            </div>
+                        </div>
+                        <span class="copy_icon">⧉</span>
+                        <span class="check_icon">✓</span>
+                    </div>
+                </div>
+
                 <div class="contacts_right">
                     <a href="tel:+79202402050" class="phone_link">
                         <svg class="phone_icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
@@ -475,33 +580,20 @@
                         </svg>
                         <span class="mail_text">rz3gt@mail.ru</span>
                     </a>
-                </div>
-            </div>
-
-            <div class="bank_details_title">
-                <span>РЕКВИЗИТЫ · НАЖМИТЕ, ЧТОБЫ СКОПИРОВАТЬ ВСЕ</span>
-            </div>
-            <div class="bank_details">
-                <div class="bank_details_mini_card copy_inf">
-                    <div class="bank_details_rows">
-                        <div class="bank_details_row">
-                            <span class="bank_details_mini_card_inf">ИНН</span>
-                            <span class="bank_details_mini_card_inf_number">482505605349</span>
-                        </div>
-                        <div class="bank_details_row">
-                            <span class="bank_details_mini_card_inf">ОГРНИП</span>
-                            <span class="bank_details_mini_card_inf_number">315482700023823</span>
-                        </div>
-                        <div class="bank_details_row">
-                            <span class="bank_details_mini_card_inf">Свидетельство</span>
-                            <span class="bank_details_mini_card_inf_number">серии 48 № 001729984 от 17.06.2015г.</span>
-                        </div>
+                    <div class="messengers">
+                        <a class="messenger_link" href="https://max.ru/" target="_blank" rel="noopener" title="Написать в Max">
+                            <svg class="messenger_icon" viewBox="0 0 24 24" fill="currentColor"><path d="M12 1.8 14.6 8l6.2.6-4.7 4.1 1.4 6.1L12 15.6l-5.5 3.2 1.4-6.1L3.2 8.6 9.4 8z"/></svg>
+                            <span>Max</span>
+                        </a>
+                        <a class="messenger_link" href="https://t.me/" target="_blank" rel="noopener" title="Написать в Telegram">
+                            <svg class="messenger_icon" viewBox="0 0 24 24" fill="currentColor"><path d="M21.9 3.3 18.6 19c-.2 1.1-.9 1.4-1.8.9l-5-3.7-2.4 2.3c-.3.3-.5.5-1 .5l.3-5 9.1-8.2c.4-.4-.1-.6-.6-.2L6.8 12.6l-4.9-1.5c-1-.3-1.1-1 .2-1.5l19-7.3c.9-.3 1.6.2 1.3 1z"/></svg>
+                            <span>Telegram</span>
+                        </a>
                     </div>
-                    <span class="copy_icon">⧉</span>
-                    <span class="check_icon">✓</span>
                 </div>
             </div>
         </div>
     </footer>
+
 </body>
 </html>
