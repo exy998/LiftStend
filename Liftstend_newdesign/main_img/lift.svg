@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 -100 600 660" fill="none" stroke="#41efb2" stroke-linejoin="round" stroke-width="1.15">
+<defs>
+  <linearGradient id="front" x2=".84" y2="1"><stop stop-color="#115246"/><stop offset="1" stop-color="#041914"/></linearGradient>
+  <linearGradient id="wall" x2=".1" y2="1"><stop stop-color="#082920"/><stop offset=".6" stop-color="#0b4334"/><stop offset="1" stop-color="#071a18"/></linearGradient>
+  <pattern id="mesh" width="5" height="5" patternUnits="userSpaceOnUse"><path d="M0 0h1" stroke="#43ffaf" opacity=".65"/></pattern>
+  <pattern id="hatch" width="4" height="4" patternUnits="userSpaceOnUse"><path d="M0 4 4 0" opacity=".4" stroke-width=".7"/></pattern>
+  <filter id="bloom" x="-70%" y="-70%" width="240%" height="240%"><feGaussianBlur stdDeviation="4"/></filter>
+  <g id="beam" fill="#08251f"><path d="M0 0 160 80 295 12 135-68Z"/><path d="M0 0v9l160 80V80zm160 80 135-68v9L160 89Z"/><path d="M2 5l158 79 133-67" stroke="#008e65"/></g>
+  <g id="bolt"><circle r="2" fill="#69ffcb" stroke="none"/></g>
+  <g id="door"><path d="M0 0h51v182H0z" fill="url(#front)"/><path d="M4 3h43v176H4z" fill="url(#mesh)" stroke="#1b976f"/><path d="M22 6v170M27 6v170" stroke-opacity=".35"/></g>
+  <g id="panel"><rect width="33" height="205" fill="url(#mesh)"/><rect x="3" y="3" width="27" height="199" stroke-opacity=".45"/><use href="#bolt" x="7" y="8"/><use href="#bolt" x="26" y="8"/><use href="#bolt" x="7" y="196"/><use href="#bolt" x="26" y="196"/></g>
+  <g id="rib"><path d="M0 0h128v7H0z" fill="#053026"/><path d="M0 4h128" stroke-opacity=".4"/></g>
+  <g id="vent"><path d="M0 0h41m-41 4h41m-41 4h41m-41 4h41m-41 4h41"/></g>
+</defs>
+<g transform="translate(135 176)">
+  <use href="#beam" y="240"/>
+  <use href="#beam" y="230"/>
+  <g transform="matrix(1 .5 0 1 0 0)">
+    <path d="M0 0h160v232H0z" fill="url(#front)"/>
+    <path d="M6 6h148v220H6z" fill="url(#mesh)"/>
+    <path d="M17 222V29h126v193" fill="#06241f" stroke-width="2"/>
+    <path d="M22 222V34h116v188M25 222V37h110v185" stroke="#10a87d"/>
+    <use href="#door" x="28" y="40"/><use href="#door" x="81" y="40"/>
+    <path d="M80 40v182M29 40h102" stroke="#6cffc9" stroke-width="6" filter="url(#bloom)"/>
+    <path d="M80 40v182M29 40h102" stroke="#a1ffdc" stroke-width="2"/>
+    <path d="M0 223h160v5H0zM1 0h9v222H1zM150 0h9v222h-9z" fill="url(#hatch)"/>
+    <rect x="57" y="9" width="46" height="16" fill="#031712"/>
+    <path d="m66 20 5-7 5 7zm17-7h10l-5 7z" fill="#66ffb3"/>
+    <path d="M13 5h134M0 231h160"/>
+  </g>
+  <g transform="matrix(1 -.504 0 1 160 80)">
+    <path d="M0 0h135v230H0z" fill="url(#wall)"/>
+    <use href="#panel" x="7" y="12"/><use href="#panel" x="51" y="12"/><use href="#panel" x="95" y="12"/>
+    <use href="#rib" x="3" y="6"/><use href="#rib" x="3" y="60"/><use href="#rib" x="3" y="160"/><use href="#rib" x="3" y="216"/>
+    <path d="M43 0h5v230h-5zM87 0h5v230h-5z" fill="url(#hatch)"/>
+    <path d="M2 0h3v230H2zM130 0h4v230h-4z" fill="#31f1a6"/>
+    <rect x="16" y="80" width="61" height="61" fill="#082821"/>
+    <use href="#vent" x="26" y="92"/><use href="#vent" x="26" y="114"/>
+    <path d="M45 141v8h50v47h22v37M49 141v4h50v47h22v41" stroke-width="2"/>
+    <path d="M115 3v100h-12v38" stroke-width="2"/><use href="#bolt" x="103" y="142"/>
+  </g>
+  <use href="#beam" y="-9"/>
+  <path d="M7-10 135-74 288 3 160 67Z" fill="url(#hatch)"/>
+  <path d="M25-19v-29l102-51v29M25-36l102-51M51-32v-29m26 16v-29m26 16v-29M127-99l145 73v29M127-87l145 73M237-44v28m-36-46v28m-36-46v28"/>
+  <path d="M51-12 167 46 252 4 136-54z" fill="#05221c"/>
+  <path d="M66-18v-21l116 58v21L66-18zm116 37 23-12v21l-23 12M66-39l23-12L205 7" fill="url(#wall)"/>
+  <path d="M133-31v-27l45-22 30 15v27l-44 22z" fill="url(#front)"/>
+  <path d="m133-58 31 16 44-23m-44 23v26m-30-39 29 15M139-33v-17m6 20v-17m6 20v-17m6 20v-17"/>
+  <path d="m70-29 107 54m-107-49 107 54"/>
+  <path d="M148-63V-276M154-66V-276M160-69V-276M166-72V-276M172-75V-276"/>
+  <path d="M12 10v-30L158 53l123-62v30M12-8l146 73 123-62M158 53v20M48-2v29m37-10v29m37-11v29m68-27v29m30-44v29m30-44v29"/>
+</g>
+</svg>
