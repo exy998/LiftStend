@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="ru" data-theme="dark">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>LiftStend — ремонт лифтовой электроники и диагностические стенды</title>
+    <meta name="description" content="Ремонт плат управления, частотных преобразователей и блоков питания лифтов. Подбор диагностического стенда по маркировке платы.">
+    <link rel="icon" href="main_img/lift-logo.svg">
+    <script>try { if (localStorage.theme === "light") document.documentElement.dataset.theme = "light" } catch {}</script>
+    <link rel="stylesheet" href="style.css">
+    <script defer src="equipment.js"></script>
+    <script defer src="script.js"></script>
+    <script defer src="floors.js"></script>
+    <script defer src="matrix.js"></script>
+</head>
+<body id="home">
+    <header class="wrap">
+        <a href="#home" class="brand"><img src="main_img/lift-logo.svg" width="30" height="38" alt="">LiftStend</a>
+        <nav aria-label="Навигация" id="nav">
+            <a href="#services">Оборудование</a>
+            <a href="#stands">Стенды</a>
+            <a href="#video">Видео</a>
+            <a href="#contacts">Контакты</a>
+        </nav>
+        <a class="phone" href="tel:+79202402050">+7 920 240-20-50</a>
+        <button id="theme" aria-label="Сменить тему">
+            <svg viewBox="0 0 24 24" width="21" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="4"/><path d="M12 1v4m0 14v4M1 12h4m14 0h4M4 4l3 3m10 10 3 3M4 20l3-3M17 7l3-3"/></svg>
+        </button>
+        <button id="menu" aria-label="Меню" aria-controls="nav" aria-expanded="false"></button>
+    </header>
+    <main>
+        <section class="hero wrap">
+            <div class="intro">
+                <h1>Ремонт лифтовой<br><em>электроники</em></h1>
+                <p>Восстанавливаем платы управления, частотные преобразователи и блоки питания. Производим стенды для диагностики лифтовых плат.</p>
+                <div class="hero_buttons">
+                    <a href="#contacts" class="action primary">Контакты <svg aria-hidden="true" width="18" height="18" viewBox="0 0 20 20"><path d="m4 7 6 6 6-6"/></svg></a>
+                    <a class="action" href="#stands">Выбрать стенд <svg aria-hidden="true" width="18" height="18" viewBox="0 0 20 20"><path d="m4 7 6 6 6-6"/></svg></a>
+                </div>
+            </div>
+            <div class="lift-slot">
+                <div class="hero_art">
+                    <div class="cables"></div>
+                    <div class="shaft" aria-hidden="true"></div>
+                    <img src="main_img/lift.svg" width="600" height="560" alt="" id="lift">
+                    <canvas id="matrix" aria-hidden="true"></canvas>
+                    <div class="controls" role="group" aria-label="Переход между этажами">
+                        <button aria-label="Этажом выше" data-step="1" disabled></button>
+                        <output aria-label="Этаж" id="floor">05</output>
+                        <button aria-label="Этажом ниже" data-step="-1"></button>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <section class="wrap catalog" id="services">
+            <div class="level">4 этаж</div>
+            <h2>Ремонт оборудования</h2>
+            <div class="equipment"></div>
+            <p class="note">Также ремонтируем блоки питания и модернизируем стенды, приобретённые в 2009–2017 годах.</p>
+        </section>
+        <section class="wrap catalog" id="stands">
+            <div class="level">3 этаж</div>
+            <h2>Диагностические стенды</h2>
+            <div class="picker">
+                <div class="models">
+                    <div class="label">Маркировка платы</div>
+                    <button aria-pressed="true" aria-controls="model">ПУ-1, ПУ-3, МПУ, ЦПУ</button>
+                    <button aria-pressed="false" aria-controls="model">ПКЛ-17, ПКЛ-32</button>
+                    <button aria-pressed="false" aria-controls="model">ЯУД, УЛУ, ЯВН, БУП, БУД, БВПВ, СЦ10/17</button>
+                </div>
+                <article id="model" aria-live="polite">
+                    <figure class="stage"><img id="photo" alt=""></figure>
+                    <div>
+                        <h3 id="type"></h3>
+                        <p id="description"></p>
+                        <details id="features">
+                            <summary>Возможности стенда</summary>
+                            <p>Описание позже</p>
+                        </details>
+                    </div>
+                </article>
+            </div>
+        </section>
+        <section class="wrap catalog" id="video">
+            <div class="level">2 этаж</div>
+            <h2>Видео о ремонте</h2>
+            <div class="cinema">
+                <div id="player">
+                    <div class="screen">
+                        <button id="play" aria-label="Воспроизвести первое видео">
+                            <img src="main_img/board.svg" alt="">
+                        </button>
+                        <iframe title="Видео о ремонте" allowfullscreen hidden></iframe>
+                    </div>
+                    <div class="sources">
+                        <button aria-pressed="true">RuTube</button>
+                        <button aria-pressed="false">YouTube</button>
+                        <button id="stop" hidden>Закрыть ×</button>
+                    </div>
+                </div>
+                <div id="clips"></div>
+            </div>
+        </section>
+    </main>
+    <footer id="contacts" class="wrap catalog">
+        <div class="level">1 этаж</div>
+        <h2>Контакты</h2>
+        <div class="links">
+            <a href="tel:+79202402050">+7 920 240-20-50</a>
+            <a href="mailto:rz3gt@mail.ru">rz3gt@mail.ru</a>
+        </div>
+        <details open>
+            <summary>Реквизиты ИП</summary>
+            <p id="company">ИП Глазунов Сергей Алексеевич<br>ИНН 482505605349<br>ОГРНИП 315482700023823<br>Свидетельство серии 48 № 001729984 от 17.06.2015 г.</p>
+            <button id="copy">Скопировать реквизиты</button>
+        </details>
+        <a class="credit" href="https://icons8.com/" target="_blank" rel="noopener">Иконки — Icons8</a>
+    </footer>
+</body>
+</html>
